@@ -38,10 +38,16 @@ public:
   // Returns the piece on the given square (a piece of type None if the square is empty).
   Piece operator[](Square sq) const;
 
-  // Plays a move without checking whether it's legal (for now):
+  // Plays a move without checking whether it's legal:
   // moves the piece on `from` to `to`, replacing anything there (a capture),
   // empties `from`, then switches the side to move.
   void make_move(const Move &move);
+
+  // Returns the side whose turn it is.
+  [[nodiscard]]
+  constexpr Side side_to_move() const {
+    return m_side_to_move;
+  }
 
 private:
   std::array<Piece, constants::SQUARE_COUNT> m_squares; // indexed with to_index(Square)
