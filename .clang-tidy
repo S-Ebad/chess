@@ -16,6 +16,7 @@ Checks:
 
   - -bugprone-easily-swappable-parameters
   - -misc-no-recursion
+  - -misc-static-assert
   - -misc-use-anonymous-namespace
   - -modernize-use-trailing-return-type
   - -readability-else-after-return
