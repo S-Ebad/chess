@@ -44,7 +44,7 @@ public:
   }
 
 private:
-  constexpr Texture &operator[](Side side, PieceType type) {
+  constexpr Texture &texture_slot(Side side, PieceType type) {
     return m_pieces[*magic_enum::enum_index(side)][*magic_enum::enum_index(type)];
   }
 

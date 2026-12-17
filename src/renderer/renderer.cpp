@@ -117,7 +117,7 @@ std::expected<void, std::string> Renderer::load_pieces() {
         return std::unexpected(std::move(result.error()));
       }
 
-      (*this)[side, type] = std::move(*result);
+      texture_slot(side, type) = std::move(*result);
     }
   }
 
