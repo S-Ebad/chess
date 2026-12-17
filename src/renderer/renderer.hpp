@@ -39,11 +39,15 @@ public:
   bool should_close();
 
   // Returns the texture for a piece, e.g. (*this)[Side::White, PieceType::Knight].
-  constexpr Texture &operator[](Side side, PieceType type) {
+  constexpr const Texture &operator[](Side side, PieceType type) const {
     return m_pieces[*magic_enum::enum_index(side)][*magic_enum::enum_index(type)];
   }
 
 private:
+  constexpr Texture &operator[](Side side, PieceType type) {
+    return m_pieces[*magic_enum::enum_index(side)][*magic_enum::enum_index(type)];
+  }
+
   // Takes ownership of an already-open window. Textures aren't loaded yet; use create() instead.
   explicit Renderer(Window window);
 
