@@ -56,10 +56,14 @@ public:
       return 'q';
     case PieceType::King:
       return 'k';
-    default:
+    case PieceType::None:
       return std::nullopt;
     }
+
+    return std::nullopt;
   }
+
+  constexpr bool operator==(const Piece &p) const = default;
 
 private:
   PieceType m_type = PieceType::None;
