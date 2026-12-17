@@ -4,7 +4,6 @@
 #include "engine/piece.hpp"
 #include "renderer/texture.hpp"
 #include "renderer/window.hpp"
-#include <cassert>
 #include <cctype>
 #include <cstddef>
 #include <expected>
@@ -80,7 +79,7 @@ void Renderer::draw(const chess::Board & /*_*/) {
 
       const auto &texture = (*this)[side, type];
       DrawTexture(*texture, static_cast<int>(width) * constants::SQUARE_SIZE,
-                  static_cast<int>(height) * constants::SQUARE_SIZE, RAYWHITE);
+                  static_cast<int>(height) * constants::SQUARE_SIZE, WHITE);
 
       if (++width == constants::BOARD_SIZE) {
         width = 0;
